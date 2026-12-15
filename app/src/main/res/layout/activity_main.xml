@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#080808"
+    android:background="?android:attr/colorBackground"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -84,9 +84,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="36dp"
-            app:cardBackgroundColor="#171717"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="28dp"
-            app:strokeColor="#292929"
+            app:strokeColor="?attr/colorOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -100,7 +100,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="SCREEN CAPTURE"
-                    android:textColor="#999999"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="11sp"
                     android:letterSpacing="0.15"
                     android:textStyle="bold" />
@@ -135,7 +135,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="7dp"
                     android:text="Your screen, captured in high quality."
-                    android:textColor="#999999"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -264,7 +264,7 @@
             android:layout_marginBottom="20dp"
             android:gravity="center"
             android:text="SCREENREC  •  LIGHTWEIGHT SCREEN RECORDER"
-            android:textColor="#666666"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="10sp"
             android:letterSpacing="0.08" />
 
