@@ -57,8 +57,9 @@ class RecorderService : Service() {
         @Suppress("DEPRECATION")
         val data = intent.getParcelableExtra<Intent>("data")
         val q = intent.getIntExtra("q", 720)
+        val fps = intent.getIntExtra("fps", 60)
         try {
-            startRecording(code, data!!, q)
+                        startRecording(code, data!!, q, fps)
         } catch (e: Exception) {
             Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
             stopRecording()
@@ -94,7 +95,7 @@ class RecorderService : Service() {
         }
     }
 
-    private fun startRecording(code: Int, data: Intent, q: Int) {
+    private fun startRecording(code: Int, data: Intent, q: Int, fps: Int) {
         val mpm = getSystemService(MediaProjectionManager::class.java)
         val p = mpm.getMediaProjection(code, data)
         projection = p
@@ -127,7 +128,7 @@ class RecorderService : Service() {
         r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
         r.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
         r.setVideoSize(w, h)
-        r.setVideoFrameRate(60)
+        r.setVideoFrameRate(fps)
         r.setVideoEncodingBitRate(bitrate)
         r.setOutputFile(pfd!!.fileDescriptor)
         r.prepare()
