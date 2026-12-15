@@ -66,7 +66,18 @@
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
-
+<com.google.android.material.button.MaterialButton
+    android:id="@+id/btnSettings"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:layout_marginTop="20dp"
+    android:text="Settings"
+    android:textColor="#FFFFFF"
+    android:textSize="14sp"
+    app:backgroundTint="#252525"
+    app:cornerRadius="18dp"
+    app:icon="@android:drawable/ic_menu_preferences"
+    app:iconTint="#FFFFFF" />
         <!-- Main recording card -->
 
         <com.google.android.material.card.MaterialCardView
