@@ -112,5 +112,66 @@ class RecorderService : Service() {
         val h = (b.height() * s).toInt() / 2 * 2
         val bitrate = if (q == 1080) 20_000_000 else 10_000_000
 
-        val values = ContentValues().apply {
-            put(MediaStore
+                val values = ContentValues()
+        values.put(MediaStore.MediaColumns.DISPLAY_NAME, "rec_" + System.currentTimeMillis() + ".mp4")
+        values.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4")
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH, "Movies/ScreenRec")
+        values.put(MediaStore.MediaColumns.IS_PENDING, 1)
+        val uri = contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)!!
+        fileUri = uri
+        pfd = contentResolver.openFileDescriptor(uri, "w")
+
+        @Suppress("DEPRECATION")
+        val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else MediaRecorder()
+        r.setVideoSource(MediaRecorder.VideoSource.SURFACE)
+        r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+        r.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
+        r.setVideoSize(w, h)
+        r.setVideoFrameRate(60)
+        r.setVideoEncodingBitRate(bitrate)
+        r.setOutputFile(pfd!!.fileDescriptor)
+        r.prepare()
+        recorder = r
+
+        vDisplay = p.createVirtualDisplay(
+            "ScreenRec", w, h, resources.displayMetrics.densityDpi,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+            r.surface, null, null
+        )
+        r.start()
+        running = true
+        isRecording = true
+        refreshTile()
+    }
+    private fun stopRecording() {
+        val r = recorder
+        recorder = null
+        val u = fileUri
+        fileUri = null
+        val p = projection
+        projection = null
+
+        try { if (running) r?.stop() } catch (_: Exception) {}
+        running = false
+        r?.release()
+        vDisplay?.release()
+        vDisplay = null
+        p?.stop()
+        pfd?.close()
+        pfd = null
+        isRecording = false
+        refreshTile()
+
+        if (u != null) {
+            val v = ContentValues()
+            v.put(MediaStore.MediaColumns.IS_PENDING, 0)
+            contentResolver.update(u, v, null, null)
+            Toast.makeText(this, "Saved: Movies/ScreenRec", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onDestroy() {
+        stopRecording()
+        super.onDestroy()
+    }
+}
