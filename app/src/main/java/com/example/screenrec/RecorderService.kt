@@ -30,7 +30,16 @@ class RecorderService : Service() {
     private var pfd: ParcelFileDescriptor? = null
     private var fileUri: Uri? = null
     private var running = false
+    companion object {
+        @Volatile var isRecording = false
+    }
 
+    private fun refreshTile() {
+        android.service.quicksettings.TileService.requestListeningState(
+            this,
+            android.content.ComponentName(this, RecordTileService::class.java)
+        )
+    }
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
