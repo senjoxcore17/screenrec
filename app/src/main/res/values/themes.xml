@@ -1,59 +1,32 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Default AMOLED -->
     <style name="Theme.ScreenRec" parent="Theme.ScreenRec.Amoled" />
 
-    <!-- Light Theme -->
-    <style name="Theme.ScreenRec.Light"
-        parent="Theme.Material3.Light.NoActionBar">
-
+    <style name="Theme.ScreenRec.Light" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">#C62828</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSurface">#FFFFFF</item>
-        <item name="colorOnSurface">#191919</item>
-        <item name="colorSurfaceVariant">#EEEEEE</item>
-        <item name="colorOnSurfaceVariant">#555555</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="colorSecondary">#D32F2F</item>
         <item name="android:statusBarColor">#FFFFFF</item>
         <item name="android:navigationBarColor">#FFFFFF</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-
     </style>
 
-    <!-- Dark Theme -->
-    <style name="Theme.ScreenRec.Dark"
-        parent="Theme.Material3.Dark.NoActionBar">
-
-        <item name="colorPrimary">#FF7770</item>
-        <item name="colorSurface">#202020</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="colorSurfaceVariant">#353535</item>
-        <item name="colorOnSurfaceVariant">#BBBBBB</item>
-        <item name="android:windowBackground">#121212</item>
+    <style name="Theme.ScreenRec.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#EF5350</item>
+        <item name="colorSecondary">#EF5350</item>
         <item name="android:statusBarColor">#121212</item>
         <item name="android:navigationBarColor">#121212</item>
-
     </style>
 
-    <!-- AMOLED Theme -->
-    <style name="Theme.ScreenRec.Amoled"
-        parent="Theme.Material3.Dark.NoActionBar">
-
+    <style name="Theme.ScreenRec.Amoled" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">#FF5252</item>
-        <item name="colorSurface">#000000</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="colorSurfaceVariant">#171717</item>
-        <item name="colorOnSurfaceVariant">#AAAAAA</item>
-        <item name="android:windowBackground">#000000</item>
+        <item name="colorSecondary">#FF5252</item>
+        <item name="android:colorBackground">#000000</item>
         <item name="android:statusBarColor">#000000</item>
         <item name="android:navigationBarColor">#000000</item>
-
     </style>
 
-    <style name="Theme.ScreenRec.Transparent"
-        parent="@android:style/Theme.Translucent.NoTitleBar" />
+    <style name="Theme.ScreenRec.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar" />
 
 </resources>
