@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -19,10 +20,15 @@ import android.os.Build
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
+import android.service.quicksettings.TileService
 import android.view.WindowManager
 import android.widget.Toast
 
 class RecorderService : Service() {
+
+    companion object {
+        @Volatile var isRecording = false
+    }
 
     private var projection: MediaProjection? = null
     private var vDisplay: VirtualDisplay? = null
@@ -30,16 +36,14 @@ class RecorderService : Service() {
     private var pfd: ParcelFileDescriptor? = null
     private var fileUri: Uri? = null
     private var running = false
-    companion object {
-        @Volatile var isRecording = false
-    }
 
     private fun refreshTile() {
-        android.service.quicksettings.TileService.requestListeningState(
+        TileService.requestListeningState(
             this,
-            android.content.ComponentName(this, RecordTileService::class.java)
+            ComponentName(this, RecordTileService::class.java)
         )
     }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -109,62 +113,4 @@ class RecorderService : Service() {
         val bitrate = if (q == 1080) 20_000_000 else 10_000_000
 
         val values = ContentValues().apply {
-            put(MediaStore.Video.Media.DISPLAY_NAME, "rec_${System.currentTimeMillis()}.mp4")
-            put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-            put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/ScreenRec")
-            put(MediaStore.Video.Media.IS_PENDING, 1)
-        }
-        val uri = contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)!!
-        fileUri = uri
-        pfd = contentResolver.openFileDescriptor(uri, "w")
-
-        @Suppress("DEPRECATION")
-        val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else MediaRecorder()
-        r.setVideoSource(MediaRecorder.VideoSource.SURFACE)
-        r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-        r.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
-        r.setVideoSize(w, h)
-        r.setVideoFrameRate(60)
-        r.setVideoEncodingBitRate(bitrate)
-        r.setOutputFile(pfd!!.fileDescriptor)
-        r.prepare()
-        recorder = r
-
-        vDisplay = p.createVirtualDisplay(
-            "ScreenRec", w, h, resources.displayMetrics.densityDpi,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            r.surface, null, null
-        )
-        r.start()
-        running = true
-    }
-
-    private fun stopRecording() {
-        val r = recorder
-        recorder = null
-        val u = fileUri
-        fileUri = null
-        val p = projection
-        projection = null
-
-        try { if (running) r?.stop() } catch (_: Exception) {}
-        running = false
-        r?.release()
-        vDisplay?.release()
-        vDisplay = null
-        p?.stop()
-        pfd?.close()
-        pfd = null
-
-        if (u != null) {
-            val v = ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }
-            contentResolver.update(u, v, null, null)
-            Toast.makeText(this, "Saved: Movies/ScreenRec", Toast.LENGTH_LONG).show()
-        }
-    }
-
-    override fun onDestroy() {
-        stopRecording()
-        super.onDestroy()
-    }
-}
+            put(MediaStore
