@@ -93,11 +93,11 @@ class RecorderService : Service() {
         }, null)
 
         val b = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
-        val maxDim = if (q == 1080) 1920 else 1280
-        val s = minOf(1f, maxDim.toFloat() / maxOf(b.width(), b.height()))
+        val target = if (q == 1080) 1080 else 720
+        val s = minOf(1f, target.toFloat() / minOf(b.width(), b.height()))
         val w = (b.width() * s).toInt() / 2 * 2
         val h = (b.height() * s).toInt() / 2 * 2
-        val bitrate = if (q == 1080) 14_000_000 else 8_000_000
+        val bitrate = if (q == 1080) 20_000_000 else 10_000_000
 
         val values = ContentValues().apply {
             put(MediaStore.Video.Media.DISPLAY_NAME, "rec_${System.currentTimeMillis()}.mp4")
