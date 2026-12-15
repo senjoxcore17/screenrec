@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
+        android:layout_marginTop="32dp"
         android:text="ScreenRec"
         android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge"
         android:textColor="?attr/colorOnSurface" />
@@ -35,36 +35,18 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Quality"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
-
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/toggle"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:selectionRequired="true"
-                app:singleSelection="true">
+                android:hint="Quality">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn720"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/quality"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="720p 60fps" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn1080"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="1080p 60fps" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -77,21 +59,11 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnStart"
+        android:id="@+id/btnToggle"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="72dp"
         android:layout_marginTop="24dp"
         android:text="Start recording"
-        android:textSize="16sp"
+        android:textSize="18sp"
         app:icon="@android:drawable/ic_media_play" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnStop"
-        style="@style/Widget.Material3.Button.TonalButton"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_marginTop="12dp"
-        android:text="Stop recording"
-        android:textSize="16sp"
-        app:icon="@android:drawable/ic_media_pause" />
 </LinearLayout>
