@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#080808"
+    android:background="?android:attr/colorBackground"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,7 +17,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Settings"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Customize your ScreenRec experience"
-            android:textColor="#999999"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="13sp" />
 
         <TextView
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:text="APPEARANCE"
-            android:textColor="#999999"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#171717"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="22dp"
             app:strokeWidth="0dp">
 
@@ -56,7 +56,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="App theme"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="Choose your preferred appearance"
-                    android:textColor="#999999"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="12sp" />
 
                 <RadioGroup
@@ -79,25 +79,25 @@
                         android:id="@+id/themeLight"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:buttonTint="#FFFFFF"
+                        android:buttonTint="?attr/colorPrimary"
                         android:text="Light"
-                        android:textColor="#FFFFFF" />
+                        android:textColor="?attr/colorOnSurface" />
 
                     <RadioButton
                         android:id="@+id/themeDark"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:buttonTint="#FFFFFF"
+                        android:buttonTint="?attr/colorPrimary"
                         android:text="Dark"
-                        android:textColor="#FFFFFF" />
+                        android:textColor="?attr/colorOnSurface" />
 
                     <RadioButton
                         android:id="@+id/themeAmoled"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:buttonTint="#FFFFFF"
+                        android:buttonTint="?attr/colorPrimary"
                         android:text="AMOLED"
-                        android:textColor="#FFFFFF" />
+                        android:textColor="?attr/colorOnSurface" />
 
                 </RadioGroup>
 
@@ -110,7 +110,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
             android:text="ABOUT"
-            android:textColor="#999999"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -118,7 +118,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#171717"
+            app:cardBackgroundColor="?attr/colorSurface"
             app:cardCornerRadius="22dp"
             app:strokeWidth="0dp">
 
@@ -132,7 +132,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ScreenRec"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -141,7 +141,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="Lightweight screen recorder"
-                    android:textColor="#999999"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="12sp" />
 
             </LinearLayout>
