@@ -3,4 +3,6 @@
     <style name="Theme.ScreenRec" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">#E53935</item>
     </style>
+
+    <style name="Theme.ScreenRec.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar" />
 </resources>
