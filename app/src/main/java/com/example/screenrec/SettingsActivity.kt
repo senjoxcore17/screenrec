@@ -11,8 +11,8 @@ import com.google.android.material.color.MaterialColors
 class SettingsActivity : AppCompatActivity() {
 
     companion object {
-        const val PREFS = "screenrec_preferences"
-        const val THEME_KEY = "selected_theme"
+        const val PREFS = "screenrec_prefs"
+        const val THEME_KEY = "app_theme"
 
         fun applySavedTheme(activity: AppCompatActivity) {
             val prefs = activity.getSharedPreferences(PREFS, MODE_PRIVATE)
