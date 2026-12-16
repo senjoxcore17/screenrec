@@ -8,7 +8,7 @@
     <color name="sr_danger">#F28B82</color>
     <color name="sr_green">#7BDC9B</color>
 
-    <style name="Theme.ScreenRec.Dark" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.ScreenRec.Night" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:windowBackground">@color/sr_bg</item>
         <item name="android:statusBarColor">@color/sr_bg</item>
         <item name="android:navigationBarColor">@color/sr_bg</item>
