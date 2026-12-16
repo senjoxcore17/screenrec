@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sr_bg">#0E0E10</color>
+    <color name="sr_card">#1B1B1E</color>
+    <color name="sr_card_hi">#2A2A2D</color>
+    <color name="sr_text">#EDEDED</color>
+    <color name="sr_text_dim">#9A9AA0</color>
+    <color name="sr_danger">#F28B82</color>
+    <color name="sr_green">#7BDC9B</color>
+
+    <style name="Theme.ScreenRec.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/sr_bg</item>
+        <item name="android:statusBarColor">@color/sr_bg</item>
+        <item name="android:navigationBarColor">@color/sr_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">#F2F2F2</item>
+        <item name="colorOnPrimary">#111111</item>
+        <item name="colorSurface">@color/sr_bg</item>
+        <item name="colorOnSurface">@color/sr_text</item>
+        <item name="colorOnSurfaceVariant">@color/sr_text_dim</item>
+    </style>
+</resources>
