@@ -107,11 +107,14 @@ class RecorderService : Service() {
         }, null)
 
         val b = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
-        val target = if (q == 1080) 1080 else 720
+                val sp = getSharedPreferences("sr", MODE_PRIVATE)
+        val target = sp.getInt("res", 720)
+        val fpsUse = sp.getInt("fps", 60)
+        val hevc = sp.getInt("codec", 264) == 265
         val s = minOf(1f, target.toFloat() / minOf(b.width(), b.height()))
         val w = (b.width() * s).toInt() / 2 * 2
         val h = (b.height() * s).toInt() / 2 * 2
-        val bitrate = if (q == 1080) 20_000_000 else 10_000_000
+                val bitrate = sp.getInt("mbps", 10) * 1_000_000
 
                 val values = ContentValues()
         values.put(MediaStore.MediaColumns.DISPLAY_NAME, "rec_" + System.currentTimeMillis() + ".mp4")
@@ -126,9 +129,9 @@ class RecorderService : Service() {
         val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else MediaRecorder()
         r.setVideoSource(MediaRecorder.VideoSource.SURFACE)
         r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-        r.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
+                r.setVideoEncoder(if (hevc) MediaRecorder.VideoEncoder.HEVC else MediaRecorder.VideoEncoder.H264)
         r.setVideoSize(w, h)
-        r.setVideoFrameRate(fps)
+        r.setVideoFrameRate(fpsUse)
         r.setVideoEncodingBitRate(bitrate)
         r.setOutputFile(pfd!!.fileDescriptor)
         r.prepare()
